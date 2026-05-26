@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CréaCV IA — Crée ton CV avec l’IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #030712;
+            --bg-2: #0f172a;
+            --surface: rgba(255, 255, 255, 0.05);
+            --surface-strong: rgba(255, 255, 255, 0.09);
+            --border: rgba(255, 255, 255, 0.1);
+            --border-glow: rgba(129, 140, 248, 0.35);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #a5b4fc;
+            --accent-2: #e879f9;
+            --accent-3: #38bdf8;
+            --success: #34d399;
+            --danger: #fb7185;
+            --radius: 24px;
+            --shadow: 0 32px 100px rgba(0, 0, 0, 0.55);
+            --font: "DM Sans", system-ui, sans-serif;
+            --display: "Outfit", system-ui, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            background:
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.22), transparent),
+                radial-gradient(ellipse 60% 40% at 100% 50%, rgba(168, 85, 247, 0.12), transparent),
+                linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+            pointer-events: none;
+        }
+
+        .bg-orbs {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.55;
+            animation: float 18s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 520px; height: 520px;
+            background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+            top: -120px; left: -80px;
+        }
+
+        .orb-2 {
+            width: 480px; height: 480px;
+            background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+            top: 30%; right: -100px;
+            animation-delay: -6s;
+        }
+
+        .orb-3 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, #0ea5e9 0%, transparent 70%);
+            bottom: -80px; left: 25%;
+            animation-delay: -12s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 15px) scale(0.95); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        /* —— Hero —— */
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeUp 0.7s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: var(--surface-strong);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.02em;
+            margin-bottom: 20px;
+        }
+
+        .badge-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 12px var(--success);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(0.85); }
+        }
+
+        h1 {
+            font-family: var(--display);
+            font-size: clamp(2.6rem, 7vw, 4rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin: 0 0 16px;
+            letter-spacing: -0.04em;
+            background: linear-gradient(135deg, #ffffff 0%, #c7d2fe 35%, #f0abfc 70%, #e9d5ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 40px rgba(129, 140, 248, 0.25));
+        }
+
+        .subtitle {
+            max-width: 520px;
+            margin: 0 auto 28px;
+            color: var(--muted);
+            font-size: 1.1rem;
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 18px;
+            border-radius: 12px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .step-num {
+            width: 26px; height: 26px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* —— Cards —— */
+        .card, #cv {
+            position: relative;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.85));
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            margin-bottom: 28px;
+            animation: fadeUp 0.7s ease-out 0.1s both;
+            overflow: hidden;
+        }
+
+        .card::before, #cv::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(165, 180, 252, 0.25), transparent 40%, rgba(232, 121, 249, 0.15));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .card {
+            padding: 36px;
+        }
+
+        .api-key-panel {
+            margin-bottom: 28px;
+            padding: 20px;
+            border-radius: 16px;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(129, 140, 248, 0.25);
+        }
+
+        .api-key-panel.configured {
+            border-color: rgba(52, 211, 153, 0.35);
+            background: rgba(52, 211, 153, 0.06);
+        }
+
+        .api-key-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .api-key-header h2 {
+            font-family: var(--display);
+            font-size: 1.05rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .api-key-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(251, 113, 133, 0.15);
+            color: #fda4af;
+        }
+
+        .api-key-panel.configured .api-key-status {
+            background: rgba(52, 211, 153, 0.15);
+            color: #6ee7b7;
+        }
+
+        .api-key-hint {
+            margin: 0 0 14px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .api-key-hint a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .api-key-hint a:hover {
+            text-decoration: underline;
+        }
+
+        .api-key-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+
+        .api-key-row input {
+            flex: 1;
+            min-width: 200px;
+            margin: 0;
+        }
+
+        .api-key-row .buttons {
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .card-section {
+            margin-bottom: 8px;
+        }
+
+        .card-section-title {
+            font-family: var(--display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 0 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+        }
+
+        .card-section-title span {
+            font-size: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        select, textarea, input[type="text"],
+        input[type="number"], input:not([type]) {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.25);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2394a3b8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        select option { background: #1e293b; color: var(--text); }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        textarea::placeholder, select:invalid { color: #64748b; }
+
+        select:focus, textarea:focus, input:focus {
+            outline: none;
+            border-color: rgba(129, 140, 248, 0.6);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+            background: rgba(0, 0, 0, 0.35);
+        }
+
+        input[type="color"] {
+            width: 100%;
+            height: 44px;
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+        }
+
+        /* —— Buttons —— */
+        .buttons {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        button {
+            border: none;
+            padding: 13px 20px;
+            border-radius: 14px;
+            font-family: var(--font);
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+            background: linear-gradient(135deg, #475569, #334155);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.08);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+        }
+
+        button:active { transform: translateY(0); }
+
+        .btn-generate {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 4px 24px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            box-shadow: 0 4px 24px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-ghost {
+            background: var(--surface-strong);
+            border: 1px solid var(--border);
+            box-shadow: none;
+            color: var(--text);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #afterCvButtons {
+            display: none;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* —— Status —— */
+        .status {
+            margin-top: 20px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(129, 140, 248, 0.25);
+            color: #c7d2fe;
+            font-weight: 600;
+            font-size: 14px;
+            min-height: 0;
+            transition: opacity 0.3s;
+        }
+
+        .status:empty { display: none; padding: 0; border: none; background: none; }
+
+        /* —— Panels —— */
+        #stylePanel, #editPanel {
+            display: none;
+            margin-top: 28px;
+            padding: 24px;
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            animation: fadeUp 0.35s ease-out;
+        }
+
+        #stylePanel strong, #editPanel strong {
+            font-family: var(--display);
+            font-size: 1.05rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        #editPanel p {
+            margin: 0 0 16px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        #editPanel hr {
+            border: none;
+            height: 1px;
+            background: var(--border);
+            margin: 28px 0;
+        }
+
+        .panel-hint {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 0 0 16px;
+        }
+
+        /* —— Style grid —— */
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .style-card {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 16px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .style-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(129, 140, 248, 0.5);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .miniature {
+            height: 110px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+
+        .miniature::before {
+            content: "";
+            position: absolute;
+            left: 12px; top: 14px;
+            width: 65%; height: 10px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 5px;
+        }
+
+        .miniature::after {
+            content: "";
+            position: absolute;
+            left: 12px; top: 36px;
+            width: 78%; height: 55px;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.2),
+                rgba(255, 255, 255, 0.2) 5px,
+                transparent 5px,
+                transparent 12px
+            );
+        }
+
+        .moderne { background: #1e293b; border-left: 28px solid #f8fafc; }
+        .data { background: linear-gradient(90deg, #0f172a 32%, #1e293b 32%); }
+        .elegant { background: #292018; border-top: 14px solid #d4a574; }
+        .minimaliste { background: #fafafa; }
+        .minimaliste::before { background: #0f172a; }
+        .minimaliste::after { background: repeating-linear-gradient(to bottom, #cbd5e1, #cbd5e1 5px, transparent 5px, transparent 12px); }
+        .creatif { background: linear-gradient(135deg, #fef08a, #e879f9); }
+        .creatif::before { background: #581c87; }
+        .corporate { background: linear-gradient(90deg, #1e3a8a 28%, #f1f5f9 28%); }
+        .corporate::before { background: #1e3a8a; left: 50px; }
+        .etudiant { background: #064e3b; border-top: 14px solid #34d399; }
+        .tech { background: #020617; border: 1px solid #38bdf8; }
+        .tech::before { background: #38bdf8; }
+        .luxe { background: #0a0a0a; border: 2px solid #d4af37; }
+        .luxe::before { background: linear-gradient(90deg, #d4af37, #f5e6b8); }
+        .startup { background: linear-gradient(135deg, #dbeafe, #fce7f3); }
+        .startup::before { background: #7c3aed; }
+
+        /* —— CV preview —— */
+        #cv {
+            display: none;
+            line-height: 1.6;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .cv-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cv-header-bar span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .cv-header-bar .cv-tip {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: 500;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        #cv .cv-body {
+            padding: 28px;
+            background: #ffffff;
+            color: #0f172a;
+            min-height: 200px;
+        }
+
+        #editableCV {
+            position: relative;
+            min-height: 400px;
+        }
+
+        #editableCV *:hover {
+            outline: 1px dashed rgba(99, 102, 241, 0.6);
+            outline-offset: 2px;
+        }
+
+        .selectedElement {
+            outline: 2px solid #6366f1 !important;
+            outline-offset: 2px;
+            background: rgba(99, 102, 241, 0.08) !important;
+        }
+
+        .edit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px;
+        }
+
+        /* —— Floating toolbar —— */
+        #floatingEditToolbar {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            width: min(400px, calc(100vw - 24px));
+            padding: 0;
+            border-radius: 18px;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .toolbar-drag-handle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 48px 14px 16px;
+            cursor: grab;
+            user-select: none;
+            border-bottom: 1px solid var(--border);
+            border-radius: 18px 18px 0 0;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .toolbar-drag-handle:active { cursor: grabbing; }
+
+        .toolbar-drag-grip {
+            color: var(--muted);
+            font-size: 16px;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .toolbar-drag-title {
+            flex: 1;
+            font-family: var(--display);
+            font-size: 14px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #c7d2fe, #e9d5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .toolbar-drag-hint {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .toolbar-body {
+            padding: 14px 18px 18px;
+        }
+
+        #floatingEditToolbar label {
+            margin-top: 12px;
+            margin-bottom: 6px;
+            font-size: 11px;
+        }
+
+        #floatingEditToolbar textarea { height: 68px; font-size: 14px; }
+
+        #floatingEditToolbar input,
+        #floatingEditToolbar select,
+        #floatingEditToolbar textarea {
+            padding: 10px 12px;
+            font-size: 14px;
+        }
+
+        #floatingEditToolbar .edit-grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        #floatingEditToolbar .buttons { margin-top: 12px; }
+
+        #floatingEditToolbar .buttons button {
+            padding: 9px 14px;
+            font-size: 13px;
+        }
+
+        #floatingEditToolbar .close-toolbar {
+            position: absolute;
+            top: 10px; right: 10px;
+            width: 32px; height: 32px;
+            padding: 0;
+            border-radius: 10px;
+            background: var(--surface-strong);
+            color: var(--muted);
+            font-size: 20px;
+            line-height: 1;
+            box-shadow: none;
+        }
+
+        #floatingEditToolbar .close-toolbar:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .case-buttons {
+            gap: 8px;
+        }
+
+        .edit-shortcuts-hint {
+            margin: 10px 0 0;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        #floatingEditToolbar .edit-shortcuts-hint {
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 32px 16px 60px; }
+            .card { padding: 22px; }
+            .steps { flex-direction: column; align-items: stretch; }
+            .step { justify-content: flex-start; }
+            #floatingEditToolbar .edit-grid { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            .bg-orbs, .bg-grid, .hero, .card { display: none !important; }
+
+            body { background: white; color: black; }
+
+            .container { padding: 0; max-width: none; }
+
+            #cv {
+                display: block !important;
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+                background: white;
+            }
+
+            .cv-header-bar { display: none; }
+
+            #cv .cv-body { padding: 0; }
+
+            #editableCV * {
+                outline: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+</div>
+
+<div class="container">
+
+    <header class="hero">
+        <div class="badge"><span class="badge-dot"></span> Propulsé par Gemini IA</div>
+        <h1>CréaCV IA</h1>
+        <p class="subtitle">Décris ton parcours, laisse l’IA créer ton CV, puis personnalise-le en un clic.</p>
+        <div class="steps">
+            <div class="step"><span class="step-num">1</span> Écris ton parcours</div>
+            <div class="step"><span class="step-num">2</span> Génère ton CV</div>
+            <div class="step"><span class="step-num">3</span> Style & édition</div>
+        </div>
+    </header>
+
+    <div class="card">
+
+        <div class="api-key-panel" id="apiKeyPanel">
+            <div class="api-key-header">
+                <h2><span>🔑</span> Ta clé API Gemini</h2>
+                <span class="api-key-status" id="apiKeyStatus">Non configurée</span>
+            </div>
+            <p class="api-key-hint">
+                Ta clé reste <strong>dans ton navigateur</strong> (jamais enregistrée sur le serveur).
+                Obtiens une clé gratuite sur
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>.
+            </p>
+            <label for="geminiApiKey">Clé API</label>
+            <div class="api-key-row">
+                <input type="password" id="geminiApiKey" placeholder="AIza..." autocomplete="off">
+                <div class="buttons">
+                    <button type="button" class="btn-purple" onclick="saveGeminiApiKey()">Enregistrer</button>
+                    <button type="button" class="btn-ghost" onclick="toggleApiKeyVisibility()">Afficher</button>
+                    <button type="button" class="btn-ghost" onclick="clearGeminiApiKey()">Supprimer</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-section">
+            <h2 class="card-section-title"><span>🎯</span> Ton objectif</h2>
+        </div>
+
+        <label>Quel contrat recherches-tu ?</label>
+        <select id="recherche">
+            <option value="une alternance">Une alternance</option>
+            <option value="un stage">Un stage</option>
+            <option value="un CDI">Un CDI</option>
+            <option value="un CDD">Un CDD</option>
+            <option value="un job étudiant">Un job étudiant</option>
+            <option value="une formation">Une formation</option>
+        </select>
+
+        <label>Présente ton parcours</label>
+        <textarea id="texteVocal" placeholder="Écris ici ton parcours : nom, études, expériences, compétences, langues..."></textarea>
+
+        <div class="buttons">
+            <button type="button" class="btn-generate" onclick="generateCV()">✨ Générer le CV</button>
+
+            <span id="afterCvButtons">
+                <button type="button" class="btn-purple" onclick="showStyles()">🎨 Changer de style</button>
+                <button type="button" class="btn-ghost" onclick="showEditPanel()">✏️ Modifier le CV</button>
+                <button type="button" class="btn-ghost" onclick="window.print()">📄 Exporter PDF</button>
+            </span>
+        </div>
+
+        <div id="stylePanel">
+            <strong>Choisis un style de CV</strong>
+            <p class="panel-hint">Clique sur une miniature pour transformer ton CV instantanément.</p>
+
+            <div class="style-grid">
+                <button type="button" class="style-card" onclick="transformCV('moderne')"><div class="miniature moderne"></div>Moderne</button>
+                <button type="button" class="style-card" onclick="transformCV('data analyst')"><div class="miniature data"></div>Data Analyst</button>
+                <button type="button" class="style-card" onclick="transformCV('élégant')"><div class="miniature elegant"></div>Élégant</button>
+                <button type="button" class="style-card" onclick="transformCV('minimaliste')"><div class="miniature minimaliste"></div>Minimaliste</button>
+                <button type="button" class="style-card" onclick="transformCV('créatif')"><div class="miniature creatif"></div>Créatif</button>
+                <button type="button" class="style-card" onclick="transformCV('corporate')"><div class="miniature corporate"></div>Corporate</button>
+                <button type="button" class="style-card" onclick="transformCV('étudiant')"><div class="miniature etudiant"></div>Étudiant</button>
+                <button type="button" class="style-card" onclick="transformCV('tech développeur')"><div class="miniature tech"></div>Tech</button>
+                <button type="button" class="style-card" onclick="transformCV('luxe')"><div class="miniature luxe"></div>Luxe</button>
+                <button type="button" class="style-card" onclick="transformCV('startup')"><div class="miniature startup"></div>Startup</button>
+            </div>
+        </div>
+
+        <div id="editPanel">
+            <strong>Modifier l’élément sélectionné</strong>
+            <p>Clique sur un texte du CV, ou double-clique pour ouvrir l’éditeur flottant.</p>
+
+            <label>Texte</label>
+            <textarea id="selectedText" oninput="updateSelectedText()"></textarea>
+
+            <div class="edit-grid">
+                <div>
+                    <label>Taille</label>
+                    <input type="number" id="fontSize" value="16" oninput="updateSelectedStyle()">
+                </div>
+
+                <div>
+                    <label>Couleur</label>
+                    <input type="color" id="textColor" value="#111827" oninput="updateSelectedStyle()">
+                </div>
+
+                <div>
+                    <label>Police</label>
+                    <select id="fontFamily" onchange="updateSelectedStyle()">
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Verdana">Verdana</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="buttons case-buttons">
+                <button type="button" class="btn-ghost" onclick="toggleBold()">Gras</button>
+                <button type="button" class="btn-ghost" onclick="makeUppercase()">MAJ</button>
+                <button type="button" class="btn-ghost" onclick="makeLowercase()">min</button>
+            </div>
+            <p class="edit-shortcuts-hint">Ctrl+Z annuler · Ctrl+A sélectionner la section</p>
+
+            <hr>
+
+            <strong>Modifier le CV avec l’IA</strong>
+            <p class="panel-hint">Décris la modification souhaitée — l’IA met à jour le CV affiché.</p>
+
+            <label>Instruction IA</label>
+            <textarea id="aiInstruction" placeholder="Exemple : ajoute une section contact, rends le profil plus professionnel, adapte le CV pour une alternance data analyst..."></textarea>
+
+            <div class="buttons">
+                <button type="button" class="btn-purple" onclick="editCVWithAI()">🤖 Modifier le CV avec l’IA</button>
+            </div>
+        </div>
+
+        <p id="status" class="status"></p>
+
+    </div>
+
+    <div id="cv">
+        <div class="cv-header-bar" id="cvHeaderBar" style="display:none">
+            <span>Aperçu de ton CV</span>
+            <span class="cv-tip">Double-clique sur un texte pour l’éditer</span>
+        </div>
+        <div class="cv-body" id="cvBody"></div>
+    </div>
+
+</div>
+
+<div id="floatingEditToolbar">
+    <div class="toolbar-drag-handle" id="toolbarDragHandle">
+        <span class="toolbar-drag-grip">⋮⋮</span>
+        <span class="toolbar-drag-title">Modifier ici <span class="toolbar-drag-hint">— glisser pour déplacer</span></span>
+    </div>
+    <button type="button" class="close-toolbar" onclick="hideFloatingToolbar()" title="Fermer">×</button>
+
+    <div class="toolbar-body">
+    <label>Texte</label>
+    <textarea id="floatSelectedText"></textarea>
+
+    <div class="edit-grid">
+        <div>
+            <label>Taille</label>
+            <input type="number" id="floatFontSize" value="16" oninput="updateSelectedStyle(true)">
+        </div>
+        <div>
+            <label>Couleur</label>
+            <input type="color" id="floatTextColor" value="#111827" oninput="updateSelectedStyle(true)">
+        </div>
+        <div>
+            <label>Police</label>
+            <select id="floatFontFamily" onchange="updateSelectedStyle(true)">
+                <option value="Arial">Arial</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Verdana">Verdana</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Courier New">Courier New</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="buttons case-buttons">
+        <button type="button" class="btn-ghost" onclick="toggleBold()">Gras</button>
+        <button type="button" class="btn-ghost" onclick="makeUppercase()">MAJ</button>
+        <button type="button" class="btn-ghost" onclick="makeLowercase()">min</button>
+    </div>
+    <p class="edit-shortcuts-hint">Glisser la barre · Ctrl+Z annuler · Ctrl+A = section</p>
+
+    <label>Instruction IA</label>
+    <textarea id="floatAiInstruction" placeholder="Ex. : rends ce titre plus percutant..."></textarea>
+    <button type="button" class="btn-purple" onclick="editCVWithAI(true)">🤖 Modifier avec l’IA</button>
+    </div>
+</div>
+
+<script>
+    const GEMINI_KEY_STORAGE = "creacv_gemini_api_key";
+
+    let selected = null;
+    let outsideClickBound = false;
+    let keyboardBound = false;
+    let undoStacks = new Map();
+    let redoStacks = new Map();
+    let hasPushedTextUndo = false;
+    let hasPushedStyleUndo = false;
+    let textUndoTimer = null;
+    let styleUndoTimer = null;
+
+    function showCVPreview() {
+        document.getElementById("cv").style.display = "block";
+        document.getElementById("cvHeaderBar").style.display = "flex";
+        document.getElementById("cv").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function setCVContent(html) {
+        document.getElementById("cvBody").innerHTML = html;
+    }
+
+    function getCVText() {
+        const editable = document.getElementById("editableCV");
+        if (editable) return editable.innerText;
+        return document.getElementById("cvBody").innerText;
+    }
+
+    function statusText(text) {
+        document.getElementById("status").innerText = text;
+    }
+
+    function getGeminiApiKey() {
+        return localStorage.getItem(GEMINI_KEY_STORAGE) || "";
+    }
+
+    function updateApiKeyUI() {
+        const key = getGeminiApiKey();
+        const panel = document.getElementById("apiKeyPanel");
+        const status = document.getElementById("apiKeyStatus");
+        if (key) {
+            panel.classList.add("configured");
+            status.textContent = "Clé enregistrée";
+        } else {
+            panel.classList.remove("configured");
+            status.textContent = "Non configurée";
+        }
+    }
+
+    function saveGeminiApiKey() {
+        const input = document.getElementById("geminiApiKey");
+        const key = input.value.trim();
+        if (!key) {
+            alert("Colle ta clé API Gemini avant d'enregistrer.");
+            return;
+        }
+        localStorage.setItem(GEMINI_KEY_STORAGE, key);
+        input.value = "";
+        input.type = "password";
+        updateApiKeyUI();
+        statusText("Clé API enregistrée sur cet appareil.");
+    }
+
+    function clearGeminiApiKey() {
+        localStorage.removeItem(GEMINI_KEY_STORAGE);
+        document.getElementById("geminiApiKey").value = "";
+        updateApiKeyUI();
+        statusText("Clé API supprimée de cet appareil.");
+    }
+
+    function toggleApiKeyVisibility() {
+        const input = document.getElementById("geminiApiKey");
+        input.type = input.type === "password" ? "text" : "password";
+    }
+
+    function requireGeminiApiKey() {
+        const key = getGeminiApiKey();
+        if (!key) {
+            alert("Ajoute d'abord ta clé API Gemini en haut de la page.");
+            document.getElementById("apiKeyPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+            document.getElementById("geminiApiKey").focus();
+            return null;
+        }
+        return key;
+    }
+
+    async function apiPost(url, body) {
+        const apiKey = requireGeminiApiKey();
+        if (!apiKey) return null;
+
+        const response = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Gemini-Api-Key": apiKey
+            },
+            body: JSON.stringify(body)
+        });
+
+        let data;
+        try {
+            data = await response.json();
+        } catch (e) {
+            throw new Error("Réponse serveur invalide. Vérifie que l'application tourne bien.");
+        }
+
+        if (!response.ok) {
+            throw new Error(data.error || "Erreur serveur (" + response.status + ")");
+        }
+
+        return data;
+    }
+
+    function showStyles() {
+        document.getElementById("stylePanel").style.display =
+            document.getElementById("stylePanel").style.display === "block" ? "none" : "block";
+
+        document.getElementById("editPanel").style.display = "none";
+    }
+
+    function showEditPanel() {
+        document.getElementById("editPanel").style.display =
+            document.getElementById("editPanel").style.display === "block" ? "none" : "block";
+
+        document.getElementById("stylePanel").style.display = "none";
+    }
+
+    async function generateCV() {
+        const recherche = document.getElementById("recherche").value;
+        const texteVocal = document.getElementById("texteVocal").value;
+        if (!texteVocal.trim()) {
+            alert("Tu dois écrire ton parcours avant.");
+            return;
+        }
+
+        statusText("Gemini génère ton CV...");
+
+        let data;
+        try {
+            data = await apiPost("/generate-cv", {
+                recherche: recherche,
+                texte_vocal: texteVocal
+            });
+        } catch (err) {
+            statusText("Erreur : " + err.message);
+            return;
+        }
+        if (!data) return;
+
+        setCVContent(`
+            <div id="editableCV">
+                <div contenteditable="true">
+                    ${data.cv.replace(/\n/g, "<br>")}
+                </div>
+            </div>
+        `);
+        showCVPreview();
+        enableEditing();
+
+        document.getElementById("afterCvButtons").style.display = "flex";
+        statusText("CV généré. Application du style moderne...");
+
+        await transformCV("moderne");
+    }
+
+    async function transformCV(style) {
+        if (!getCVText().trim()) {
+            alert("Génère d'abord un CV.");
+            return;
+        }
+
+        statusText("Transformation en style : " + style + "...");
+
+        let data;
+        try {
+            data = await apiPost("/transform-cv", {
+                cv: getCVText(),
+                style: style
+            });
+        } catch (err) {
+            statusText("Erreur : " + err.message);
+            return;
+        }
+        if (!data) return;
+
+        setCVContent(`<div id="editableCV">${data.html}</div>`);
+        showCVPreview();
+        enableEditing();
+
+        document.getElementById("afterCvButtons").style.display = "flex";
+        document.getElementById("stylePanel").style.display = "none";
+
+        statusText("Style appliqué : " + style + ". Double-clique sur le CV pour l'éditer.");
+    }
+
+    function getElementEditId(el) {
+        if (!el.dataset.editId) {
+            el.dataset.editId = "ed_" + Math.random().toString(36).slice(2, 11);
+        }
+        return el.dataset.editId;
+    }
+
+    function snapshotElement(el) {
+        return {
+            html: el.innerHTML,
+            style: el.getAttribute("style") || ""
+        };
+    }
+
+    function pushUndo(el) {
+        if (!el) return;
+        const id = getElementEditId(el);
+        if (!undoStacks.has(id)) undoStacks.set(id, []);
+        const stack = undoStacks.get(id);
+        const snap = snapshotElement(el);
+        const last = stack[stack.length - 1];
+        if (last && last.html === snap.html && last.style === snap.style) return;
+        stack.push(snap);
+        if (stack.length > 80) stack.shift();
+        redoStacks.set(id, []);
+    }
+
+    function restoreSnapshot(el, snap) {
+        el.innerHTML = snap.html;
+        if (snap.style) el.setAttribute("style", snap.style);
+        else el.removeAttribute("style");
+        el.contentEditable = true;
+        delete el.dataset.editBound;
+        el.querySelectorAll("*").forEach(function (child) {
+            delete child.dataset.editBound;
+        });
+        rebindElementTree(el);
+        if (selected === el) {
+            selected.classList.add("selectedElement");
+        }
+    }
+
+    function undoEdit() {
+        if (!selected) return;
+        const id = getElementEditId(selected);
+        const stack = undoStacks.get(id);
+        if (!stack || stack.length === 0) {
+            statusText("Rien à annuler pour cette section.");
+            return;
+        }
+        if (!redoStacks.has(id)) redoStacks.set(id, []);
+        redoStacks.get(id).push(snapshotElement(selected));
+        restoreSnapshot(selected, stack.pop());
+        syncEditPanelsFromSelection();
+        statusText("Modification annulée (Ctrl+Z).");
+    }
+
+    function redoEdit() {
+        if (!selected) return;
+        const id = getElementEditId(selected);
+        const stack = redoStacks.get(id);
+        if (!stack || stack.length === 0) return;
+
+        if (!undoStacks.has(id)) undoStacks.set(id, []);
+        undoStacks.get(id).push(snapshotElement(selected));
+
+        restoreSnapshot(selected, stack.pop());
+        syncEditPanelsFromSelection();
+        statusText("Modification rétablie.");
+    }
+
+    function onEditableClick(e) {
+        e.stopPropagation();
+        selectElement(e.currentTarget, false);
+    }
+
+    function onEditableDblclick(e) {
+        e.stopPropagation();
+        e.preventDefault();
+        selectElement(e.currentTarget, true, e);
+    }
+
+    function onEditableBeforeInput(e) {
+        const el = e.currentTarget;
+        pushUndo(el);
+        if (!selected || selected !== el) {
+            selectElement(el, false);
+        }
+    }
+
+    function onEditableInput(e) {
+        syncEditPanelsFromSelection();
+    }
+
+    function bindEditableElement(el) {
+        if (el.dataset.editBound === "1") return;
+        if (!el.innerText || !el.innerText.trim() || el.tagName === "STYLE") return;
+
+        el.dataset.editBound = "1";
+        el.contentEditable = true;
+        el.addEventListener("click", onEditableClick);
+        el.addEventListener("dblclick", onEditableDblclick);
+        el.addEventListener("beforeinput", onEditableBeforeInput);
+        el.addEventListener("input", onEditableInput);
+    }
+
+    function setupTextUndoOnField(field) {
+        if (!field || field.dataset.undoBound === "1") return;
+        field.dataset.undoBound = "1";
+        field.addEventListener("beforeinput", function () {
+            if (selected) pushUndo(selected);
+        });
+    }
+
+    function rebindElementTree(el) {
+        bindEditableElement(el);
+        el.querySelectorAll("*").forEach(function (child) {
+            bindEditableElement(child);
+        });
+    }
+
+    function selectAllInSelected() {
+        if (!selected) return;
+        const range = document.createRange();
+        range.selectNodeContents(selected);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+    }
+
+    function setupKeyboardShortcuts() {
+        if (keyboardBound) return;
+        keyboardBound = true;
+
+        document.addEventListener("keydown", function (e) {
+            const mod = e.ctrlKey || e.metaKey;
+            if (!mod) return;
+
+            const key = e.key.toLowerCase();
+            const active = document.activeElement;
+            const id = active ? active.id : "";
+
+            const isVocalForm = id === "texteVocal" || id === "aiInstruction" ||
+                id === "floatAiInstruction" || id === "recherche";
+            const isCvTextField = id === "floatSelectedText" || id === "selectedText";
+
+            if (key === "a") {
+                if (isVocalForm || isCvTextField) return;
+                if (selected) {
+                    e.preventDefault();
+                    selectAllInSelected();
+                }
+                return;
+            }
+
+            if (key === "z" && !e.shiftKey) {
+                if (isVocalForm) return;
+                if (!selected) return;
+                e.preventDefault();
+                undoEdit();
+                return;
+            }
+
+            if (key === "y" || (key === "z" && e.shiftKey)) {
+                if (isVocalForm) return;
+                if (!selected) return;
+                e.preventDefault();
+                redoEdit();
+            }
+        });
+    }
+
+    function enableEditing() {
+        selected = null;
+        undoStacks = new Map();
+        redoStacks = new Map();
+
+        const editableCV = document.getElementById("editableCV");
+        if (!editableCV) return;
+
+        editableCV.querySelectorAll("*").forEach(bindEditableElement);
+        setupKeyboardShortcuts();
+
+        if (!outsideClickBound) {
+            outsideClickBound = true;
+            document.addEventListener("click", function (e) {
+                const toolbar = document.getElementById("floatingEditToolbar");
+                if (toolbar.style.display === "block" &&
+                    !toolbar.contains(e.target) &&
+                    !e.target.closest("#editableCV")) {
+                    hideFloatingToolbar();
+                }
+            });
+        }
+    }
+
+    function getEditableTarget(el) {
+        const editableCV = document.getElementById("editableCV");
+        if (!editableCV || !el || !editableCV.contains(el)) return el;
+
+        let target = el;
+        while (target && target !== editableCV) {
+            if (target.innerText && target.innerText.trim() !== "" && target.tagName !== "STYLE") {
+                return target;
+            }
+            target = target.parentElement;
+        }
+        return el;
+    }
+
+    function syncEditPanelsFromSelection() {
+        if (!selected) return;
+
+        const text = selected.innerText;
+        const fontSize = parseInt(window.getComputedStyle(selected).fontSize) || 16;
+        const color = rgbToHex(window.getComputedStyle(selected).color);
+        const fontFamily = window.getComputedStyle(selected).fontFamily.split(",")[0].replaceAll('"', "").trim();
+
+        document.getElementById("selectedText").value = text;
+        document.getElementById("fontSize").value = fontSize;
+        document.getElementById("textColor").value = color;
+        document.getElementById("fontFamily").value = fontFamily;
+
+        document.getElementById("floatSelectedText").value = text;
+        document.getElementById("floatFontSize").value = fontSize;
+        document.getElementById("floatTextColor").value = color;
+        document.getElementById("floatFontFamily").value = fontFamily;
+    }
+
+    function showFloatingToolbar(event) {
+        const toolbar = document.getElementById("floatingEditToolbar");
+        const margin = 16;
+
+        toolbar.style.display = "block";
+        toolbar.style.visibility = "hidden";
+        toolbar.style.left = "0";
+        toolbar.style.top = "0";
+
+        const tbRect = toolbar.getBoundingClientRect();
+        let x, y;
+
+        if (selected) {
+            const selRect = selected.getBoundingClientRect();
+            x = selRect.right + margin;
+            y = selRect.top;
+
+            if (x + tbRect.width > window.innerWidth - margin) {
+                x = selRect.left - tbRect.width - margin;
+            }
+            if (x < margin) {
+                x = margin;
+            }
+            if (y + tbRect.height > window.innerHeight - margin) {
+                y = window.innerHeight - tbRect.height - margin;
+            }
+            if (y < margin) {
+                y = margin;
+            }
+        } else {
+            x = event.clientX + margin;
+            y = event.clientY - tbRect.height / 2;
+            x = Math.max(margin, Math.min(x, window.innerWidth - tbRect.width - margin));
+            y = Math.max(margin, Math.min(y, window.innerHeight - tbRect.height - margin));
+        }
+
+        toolbar.style.left = x + "px";
+        toolbar.style.top = y + "px";
+        toolbar.style.visibility = "visible";
+    }
+
+    function setupToolbarDrag() {
+        const toolbar = document.getElementById("floatingEditToolbar");
+        const handle = document.getElementById("toolbarDragHandle");
+        let dragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        handle.addEventListener("mousedown", function (e) {
+            if (e.button !== 0) return;
+            dragging = true;
+            const rect = toolbar.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            handle.style.cursor = "grabbing";
+            e.preventDefault();
+        });
+
+        document.addEventListener("mousemove", function (e) {
+            if (!dragging) return;
+            const margin = 8;
+            const w = toolbar.offsetWidth;
+            const h = toolbar.offsetHeight;
+            let x = e.clientX - offsetX;
+            let y = e.clientY - offsetY;
+            x = Math.max(margin, Math.min(x, window.innerWidth - w - margin));
+            y = Math.max(margin, Math.min(y, window.innerHeight - h - margin));
+            toolbar.style.left = x + "px";
+            toolbar.style.top = y + "px";
+        });
+
+        document.addEventListener("mouseup", function () {
+            if (!dragging) return;
+            dragging = false;
+            handle.style.cursor = "grab";
+        });
+    }
+
+    function hideFloatingToolbar() {
+        const toolbar = document.getElementById("floatingEditToolbar");
+        toolbar.style.display = "none";
+
+        if (selected) {
+            selected.classList.remove("selectedElement");
+            selected = null;
+        }
+    }
+
+    function selectElement(el, showToolbar, event) {
+        el = getEditableTarget(el);
+
+        if (selected) {
+            selected.classList.remove("selectedElement");
+        }
+
+        selected = el;
+        selected.classList.add("selectedElement");
+        hasPushedTextUndo = false;
+        hasPushedStyleUndo = false;
+        syncEditPanelsFromSelection();
+
+        if (showToolbar && event) {
+            showFloatingToolbar(event);
+        }
+    }
+
+    function syncTextToSelected(value) {
+        if (!selected) return;
+        document.getElementById("selectedText").value = value;
+        document.getElementById("floatSelectedText").value = value;
+        selected.innerText = value;
+    }
+
+    function updateSelectedText(fromFloat) {
+        if (!selected) return;
+
+        const value = fromFloat
+            ? document.getElementById("floatSelectedText").value
+            : document.getElementById("selectedText").value;
+
+        syncTextToSelected(value);
+    }
+
+    function updateSelectedStyle(fromFloat) {
+        if (!selected) return;
+
+        if (!hasPushedStyleUndo) {
+            pushUndo(selected);
+            hasPushedStyleUndo = true;
+        }
+        clearTimeout(styleUndoTimer);
+        styleUndoTimer = setTimeout(function () {
+            hasPushedStyleUndo = false;
+        }, 600);
+
+        const fontSize = fromFloat
+            ? document.getElementById("floatFontSize").value
+            : document.getElementById("fontSize").value;
+        const color = fromFloat
+            ? document.getElementById("floatTextColor").value
+            : document.getElementById("textColor").value;
+        const fontFamily = fromFloat
+            ? document.getElementById("floatFontFamily").value
+            : document.getElementById("fontFamily").value;
+
+        selected.style.fontSize = fontSize + "px";
+        selected.style.color = color;
+        selected.style.fontFamily = fontFamily;
+
+        document.getElementById("fontSize").value = fontSize;
+        document.getElementById("textColor").value = color;
+        document.getElementById("fontFamily").value = fontFamily;
+        document.getElementById("floatFontSize").value = fontSize;
+        document.getElementById("floatTextColor").value = color;
+        document.getElementById("floatFontFamily").value = fontFamily;
+    }
+
+    function toggleBold() {
+        if (!selected) return;
+        pushUndo(selected);
+        selected.style.fontWeight =
+            selected.style.fontWeight === "bold" ? "normal" : "bold";
+    }
+
+    function makeUppercase() {
+        if (!selected) return;
+        pushUndo(selected);
+        syncTextToSelected(selected.innerText.toUpperCase());
+    }
+
+    function makeLowercase() {
+        if (!selected) return;
+        pushUndo(selected);
+        syncTextToSelected(selected.innerText.toLowerCase());
+    }
+
+    async function editCVWithAI(fromFloat) {
+        const instruction = fromFloat
+            ? document.getElementById("floatAiInstruction").value
+            : document.getElementById("aiInstruction").value;
+        if (!getCVText().trim()) {
+            alert("Génère d'abord un CV.");
+            return;
+        }
+
+        if (!instruction.trim()) {
+            alert("Écris une instruction pour l’IA.");
+            return;
+        }
+
+        statusText("L’IA modifie le CV affiché...");
+
+        let data;
+        try {
+            data = await apiPost("/transform-cv", {
+                cv: getCVText(),
+                style: "Garde le style visuel actuel autant que possible et applique cette modification : " + instruction
+            });
+        } catch (err) {
+            statusText("Erreur : " + err.message);
+            return;
+        }
+        if (!data) return;
+
+        setCVContent(`<div id="editableCV">${data.html}</div>`);
+
+        enableEditing();
+        hideFloatingToolbar();
+        clearAiInstructions();
+        statusText("Le CV affiché a été modifié avec l’IA.");
+    }
+
+    function clearAiInstructions() {
+        document.getElementById("aiInstruction").value = "";
+        document.getElementById("floatAiInstruction").value = "";
+    }
+
+    function rgbToHex(rgb) {
+        if (!rgb || rgb.startsWith("#")) return rgb || "#111827";
+
+        const result = rgb.match(/\d+/g);
+        if (!result) return "#111827";
+
+        return "#" + result.slice(0,3).map(x => {
+            const hex = parseInt(x).toString(16);
+            return hex.length === 1 ? "0" + hex : hex;
+        }).join("");
+    }
+
+    (function migrateOldApiKey() {
+        const oldKey = localStorage.getItem("vocalcv_gemini_api_key");
+        if (oldKey && !getGeminiApiKey()) {
+            localStorage.setItem(GEMINI_KEY_STORAGE, oldKey);
+            localStorage.removeItem("vocalcv_gemini_api_key");
+        }
+    })();
+
+    updateApiKeyUI();
+
+    setupToolbarDrag();
+    setupTextUndoOnField(document.getElementById("floatSelectedText"));
+    setupTextUndoOnField(document.getElementById("selectedText"));
+
+    document.getElementById("floatSelectedText").addEventListener("input", function () {
+        updateSelectedText(true);
+    });
+    document.getElementById("selectedText").addEventListener("input", function () {
+        updateSelectedText(false);
+    });
+</script>
+
+</body>
+</html>
